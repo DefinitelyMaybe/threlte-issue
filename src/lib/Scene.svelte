@@ -361,27 +361,22 @@
 		particles.geometries = particleGeometries;
 	};
 
-	const mainTask = useTask(
-		(delta) => {
-			// Scale the letters curve ends based on the "hover" state
-			scale = active
-				? Math.min(LOGO_LETTERS_SCALE.max, scale + delta * 4)
-				: Math.max(LOGO_LETTERS_SCALE.min, scale - delta * 6);
+	const mainTask = useTask((delta) => {
+		// Scale the letters curve ends based on the "hover" state
+		scale = active
+			? Math.min(LOGO_LETTERS_SCALE.max, scale + delta * 4)
+			: Math.max(LOGO_LETTERS_SCALE.min, scale - delta * 6);
 
-			if (scale <= LOGO_LETTERS_SCALE.min) {
-				mainTask.stop();
-				updateLetters(true);
-			} else {
-				timestamp += delta;
+		if (scale <= LOGO_LETTERS_SCALE.min) {
+			mainTask.stop();
+			updateLetters(true);
+		} else {
+			timestamp += delta;
 
-				updateLetters();
-				updateParticles();
-			}
-		},
-		{
-			autoStart: true
+			updateLetters();
+			updateParticles();
 		}
-	);
+	});
 
 	const calculateParticleScale = (targetPos, pointerPos, scaleGlobal) => {
 		const targetVector = new Vector2(targetPos[0], targetPos[1]);
