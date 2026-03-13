@@ -379,7 +379,7 @@
 			}
 		},
 		{
-			autoStart: false
+			autoStart: true
 		}
 	);
 
